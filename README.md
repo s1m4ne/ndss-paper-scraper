@@ -153,6 +153,19 @@ Total: 1867 papers from 30 years
 - **Pre-2012**: Abstract availability varies. Many pages lack abstract text.
 - **Author affiliations**: Removed during parsing. Only author names are kept.
 
+## Open Issues / TODO
+
+Contributions and ideas are welcome.
+
+- **1993-1996 coverage**: These years redirect on ndss-symposium.org and return no data. A DBLP fallback (e.g., via DBLP API) would fill this gap.
+- **Abstract coverage (73%)**: ~500 papers (mostly 2000-2011, 2016, 2018) have no abstract on the official site. Possible improvements:
+  - Fetch abstracts from Semantic Scholar or OpenAlex APIs as a fallback
+  - Extract abstracts from downloaded PDFs (first paragraph after "Abstract" heading)
+- **PDF coverage (95%)**: ~86 papers have no PDF URL on the site. Some may be available via alternate sources (DBLP, publisher pages).
+- **Truncated author lists**: Some years show `(Author1, Author2...` with trailing `...` on the list page. Full author lists are only available on individual paper pages.
+- **No DOI extraction**: DOIs are not currently extracted. Adding DOI lookup (via Crossref or Semantic Scholar) would improve BibTeX quality.
+- **Title truncation**: Some list pages show truncated titles (ending with `...`). Full titles are available on detail pages but the list page version is used as the entry point.
+
 ## License
 
 MIT
