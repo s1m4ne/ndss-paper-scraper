@@ -209,7 +209,8 @@ def _is_paper_title(text: str) -> bool:
         r"^menu\b",
         r"^navigation\b",
         r"^follow\b",
-        r"^ndss\s+\d{4}\b",
+        r"^ndss\s",
+        r"^previous\s+events?\b",
     ]
     return not any(re.match(p, t) for p in skip)
 
